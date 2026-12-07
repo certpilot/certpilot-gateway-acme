@@ -11,7 +11,7 @@
 # This module depends on a published certpilot-gateway-sdk now, so the context
 # is the module. Smaller, and it no longer carries source that has nothing to do
 # with this binary.
-FROM golang:1.26-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 WORKDIR /src
 
@@ -30,7 +30,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" \
       -o /out/gateway-acme ./cmd/
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Upgraded as well as added: the base image is rebuilt less often than its
 # packages are patched.
